@@ -1,0 +1,25 @@
+<%- include('../partials/admin_head') %>
+<div class="bar"><h1>Akun</h1><a class="btn" href="/admin/akun/baru">Tambah akun</a></div>
+<% if (!items.length) { %>
+  <p class="empty">Belum ada akun. Tambahkan akun pertama Anda.</p>
+<% } else { %>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Judul</th><th>Platform</th><th>Harga</th><th>Followers</th><th>Gambar</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% items.forEach(function (l) { %>
+    <tr>
+      <td><%= l.title %></td>
+      <td><%= PLATFORMS[l.platform] || l.platform %></td>
+      <td><%= rupiah(l.price) %></td>
+      <td><%= compact(l.followers) %></td>
+      <td><%= l.img_count %></td>
+      <td><span class="badge l-<%= l.status %>"><%= LISTING_STATUS[l.status] %></span></td>
+      <td><a class="btn small ghost" href="/admin/akun/<%= l.id %>/edit">Ubah</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('../partials/admin_foot') %>

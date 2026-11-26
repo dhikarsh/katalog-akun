@@ -1,0 +1,3 @@
+<% (flash || []).forEach(function (m) { %>
+<p class="notice <%= m.type === 'ok' ? 'ok' : 'err' %>" role="status"><%= m.msg %></p>
+<% }) %>

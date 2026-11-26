@@ -1,0 +1,61 @@
+<%- include('../partials/admin_head') %>
+<p class="crumb"><a href="/admin/pesanan">Pesanan</a> / <%= o.code %></p>
+<h1>Pesanan <%= o.code %></h1>
+<p><span class="badge s-<%= o.status %>"><%= ORDER_STATUS[o.status] %></span></p>
+
+<div class="cols2">
+  <section class="panel">
+    <h2>Rincian</h2>
+    <dl class="specs">
+      <div><dt>Akun</dt><dd><a href="/admin/akun/<%= o.listing_id %>/edit"><%= o.title %></a></dd></div>
+      <div><dt>Nominal</dt><dd><%= rupiah(o.amount) %><%= o.unique_code ? ' (kode unik ' + o.unique_code + ')' : '' %></dd></div>
+      <div><dt>Pembeli</dt><dd><%= o.buyer_name %></dd></div>
+      <div><dt>WhatsApp</dt><dd><% if (o.buyer_wa) { %><a href="https://wa.me/<%= o.buyer_wa %>" target="_blank" rel="noopener"><%= o.buyer_wa %></a><% } else { %>-<% } %></dd></div>
+      <div><dt>Email</dt><dd><%= o.buyer_email || '-' %></dd></div>
+      <div><dt>Dibuat</dt><dd><%= fmtDate(o.created_at) %></dd></div>
+      <div><dt>Batas tahan akun</dt><dd><%= fmtDate(o.reserved_until) %></dd></div>
+      <div><dt>Bukti masuk</dt><dd><%= fmtDate(o.proof_at) %></dd></div>
+      <div><dt>Dikonfirmasi</dt><dd><%= fmtDate(o.paid_at) %></dd></div>
+      <div><dt>Dikirim ke pembeli</dt><dd><%= fmtDate(o.delivered_at) %></dd></div>
+      <% if (o.admin_note) { %><div><dt>Catatan</dt><dd><%= o.admin_note %></dd></div><% } %>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>Bukti pembayaran</h2>
+    <% if (o.proof_file) { %>
+      <a href="/admin/bukti/<%= o.proof_file %>" target="_blank" rel="noopener"><img class="proof-img" src="/admin/bukti/<%= o.proof_file %>" alt="Bukti pembayaran pesanan <%= o.code %>"></a>
+      <p class="hint">Cocokkan nominal <strong><%= rupiah(o.amount) %></strong> dengan mutasi rekening atau QRIS Anda sebelum mengonfirmasi.</p>
+    <% } else { %>
+      <p class="empty">Pembeli belum mengunggah bukti.</p>
+    <% } %>
+  </section>
+</div>
+
+<% if (['pending', 'verifying', 'expired'].includes(o.status)) { %>
+<section class="panel">
+  <h2>Tindakan</h2>
+  <form method="post" action="">
+    <div class="fld"><label for="note">Catatan (opsional, ditampilkan ke pembeli jika ditolak)</label><input id="note" name="note" maxlength="500"></div>
+    <p class="actions">
+      <button class="btn" formaction="/admin/pesanan/<%= o.id %>/konfirmasi?_csrf=<%= csrf %>" data-confirm-btn="Konfirmasi pembayaran dan tandai akun Terjual?">Konfirmasi lunas</button>
+      <% if (o.status !== 'expired') { %>
+      <button class="btn danger" formaction="/admin/pesanan/<%= o.id %>/tolak?_csrf=<%= csrf %>" data-confirm-btn="Tolak pesanan ini dan lepas akun kembali ke katalog?">Tolak pesanan</button>
+      <% } %>
+    </p>
+    <% if (o.status === 'expired') { %><p class="hint">Pesanan sudah kedaluwarsa. Konfirmasi hanya berhasil jika akun masih Tersedia.</p><% } %>
+  </form>
+</section>
+<% } %>
+
+<% if (o.status === 'paid') { %>
+<section class="panel">
+  <h2>Serah terima</h2>
+  <p class="hint">Kirim data akun ke pembeli lewat WhatsApp atau email. Sistem ini tidak menyimpan kredensial akun.</p>
+  <% if (o.buyer_wa) { %><p><a class="btn ghost" href="https://wa.me/<%= o.buyer_wa %>?text=<%= encodeURIComponent('Halo ' + o.buyer_name + ', pembayaran pesanan ' + o.code + ' sudah kami konfirmasi.') %>" target="_blank" rel="noopener">Chat pembeli di WhatsApp</a></p><% } %>
+  <% if (!o.delivered_at) { %>
+  <form method="post" action="/admin/pesanan/<%= o.id %>/dikirim?_csrf=<%= csrf %>"><button class="btn">Tandai sudah dikirim</button></form>
+  <% } %>
+</section>
+<% } %>
+<%- include('../partials/admin_foot') %>

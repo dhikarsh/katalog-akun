@@ -1,0 +1,66 @@
+<%- include('partials/head') %>
+<% const open = o.status === 'pending' || o.status === 'verifying'; %>
+<section class="narrow order" <% if (open) { %>data-poll="/pesanan/<%= o.code %>/status" data-status="<%= o.status %>"<% } %>>
+  <p class="crumb"><a href="/">Katalog</a></p>
+  <h1>Pesanan <%= o.code %></h1>
+  <p class="ord-title"><%= o.listing_title %></p>
+  <p><span class="badge s-<%= o.status %>"><%= ORDER_STATUS[o.status] %></span></p>
+
+  <% if (o.status === 'pending' || o.status === 'verifying') { %>
+    <div class="total">
+      <p class="lbl">Total yang harus dibayar</p>
+      <p class="amt"><button type="button" class="copy" data-copy="<%= o.amount %>" title="Salin nominal"><%= rupiah(o.amount) %></button></p>
+      <% if (o.unique_code > 0) { %><p class="hint">Sudah termasuk kode unik <%= rupiah(o.unique_code) %>. Transfer tepat sesuai nominal agar pembayaran mudah dicocokkan.</p><% } %>
+      <% if (o.status === 'pending') { %><p class="hint">Akun ditahan untuk Anda. Sisa waktu: <strong data-until="<%= o.reserved_until %>">--:--</strong></p><% } %>
+    </div>
+
+    <div class="pay">
+      <div class="pay-qris">
+        <h2>QRIS</h2>
+        <% if (S.qris_image) { %>
+          <img class="qris" src="/uploads/<%= S.qris_image %>" alt="Kode QRIS pembayaran <%= S.store_name %>">
+          <p class="hint">Scan dengan aplikasi bank atau dompet digital, lalu masukkan nominal di atas.</p>
+        <% } else { %>
+          <p class="hint">Kode QRIS belum dipasang. Hubungi admin untuk metode pembayaran.</p>
+        <% } %>
+      </div>
+      <% if (S.bank_info) { %>
+      <div class="pay-bank">
+        <h2>Transfer bank</h2>
+        <p class="bank"><%= S.bank_info %></p>
+      </div>
+      <% } %>
+    </div>
+
+    <form class="proof" method="post" action="/pesanan/<%= o.code %>/bukti" enctype="multipart/form-data">
+      <h2><%= o.status === 'verifying' ? 'Ganti bukti pembayaran' : 'Unggah bukti pembayaran' %></h2>
+      <% if (o.status === 'verifying') { %><p class="notice ok">Bukti sudah diterima. Admin sedang memeriksa. Halaman ini diperbarui otomatis.</p><% } %>
+      <div class="fld"><label for="proof">Tangkapan layar atau foto bukti (JPG, PNG, WebP, maks. 5 MB)</label>
+        <input id="proof" name="proof" type="file" accept="image/jpeg,image/png,image/webp" required></div>
+      <button class="btn"><%= o.status === 'verifying' ? 'Kirim ulang bukti' : 'Kirim bukti' %></button>
+    </form>
+  <% } else if (o.status === 'paid') { %>
+    <div class="notice ok">
+      <p>Pembayaran <%= rupiah(o.amount) %> sudah dikonfirmasi. Admin akan mengirim akun lewat WhatsApp atau email yang Anda isi. Simpan kode pesanan ini.</p>
+    </div>
+    <% if (waLink('')) { %><p><a class="btn" href="<%= waLink('Halo admin, saya sudah bayar pesanan ' + o.code + '. Mohon kirim akunnya.') %>" rel="noopener">Hubungi admin lewat WhatsApp</a></p><% } %>
+  <% } else if (o.status === 'expired') { %>
+    <div class="notice err">
+      <p>Waktu pembayaran habis dan akun dilepas kembali ke katalog.</p>
+      <p>Jika Anda sudah terlanjur transfer, hubungi admin dan sebutkan kode pesanan.</p>
+    </div>
+    <p>
+      <% if (waLink('')) { %><a class="btn" href="<%= waLink('Halo admin, pesanan ' + o.code + ' kedaluwarsa tetapi saya sudah transfer.') %>" rel="noopener">Hubungi admin</a><% } %>
+      <a class="btn ghost" href="/">Kembali ke katalog</a>
+    </p>
+  <% } else { %>
+    <div class="notice err">
+      <p>Pembayaran ditolak admin<%= o.admin_note ? '. Alasan: ' + o.admin_note : '.' %></p>
+    </div>
+    <p>
+      <% if (waLink('')) { %><a class="btn" href="<%= waLink('Halo admin, saya ingin menanyakan pesanan ' + o.code + '.') %>" rel="noopener">Hubungi admin</a><% } %>
+      <a class="btn ghost" href="/">Kembali ke katalog</a>
+    </p>
+  <% } %>
+</section>
+<%- include('partials/foot') %>

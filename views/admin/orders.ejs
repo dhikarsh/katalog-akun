@@ -1,0 +1,29 @@
+<%- include('../partials/admin_head') %>
+<h1>Pesanan</h1>
+<nav class="tabs" aria-label="Filter status">
+  <a href="/admin/pesanan" class="<%= !status ? 'on' : '' %>">Semua</a>
+  <% Object.keys(ORDER_STATUS).forEach(function (k) { %>
+    <a href="/admin/pesanan?status=<%= k %>" class="<%= status === k ? 'on' : '' %>"><%= ORDER_STATUS[k] %></a>
+  <% }) %>
+</nav>
+<% if (!items.length) { %>
+  <p class="empty">Belum ada pesanan dengan status ini.</p>
+<% } else { %>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Kode</th><th>Akun</th><th>Pembeli</th><th>Nominal</th><th>Status</th><th>Dibuat</th><th></th></tr></thead>
+  <tbody>
+  <% items.forEach(function (o) { %>
+    <tr>
+      <td><%= o.code %></td><td><%= o.title %></td><td><%= o.buyer_name %></td>
+      <td><%= rupiah(o.amount) %></td>
+      <td><span class="badge s-<%= o.status %>"><%= ORDER_STATUS[o.status] %></span></td>
+      <td><%= fmtDate(o.created_at) %></td>
+      <td><a class="btn small ghost" href="/admin/pesanan/<%= o.id %>">Buka</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('../partials/admin_foot') %>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Masuk admin | <%= S.store_name %></title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="adm">
+<main class="wrap">
+  <section class="narrow login">
+    <h1>Masuk admin</h1>
+    <% if (error) { %><p class="notice err" role="alert"><%= error %></p><% } %>
+    <form method="post" action="/admin/login?_csrf=<%= csrf %>">
+      <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required autofocus></div>
+      <div class="fld"><label for="password">Kata sandi</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn big-btn">Masuk</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

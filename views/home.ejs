@@ -1,0 +1,62 @@
+<%- include('partials/head') %>
+<section class="intro">
+  <h1>Katalog akun</h1>
+  <p class="sub"><%= total %> akun tersedia di <%= tabs.length - 1 %> platform. Harga sudah final. Bayar lewat QRIS atau transfer bank.</p>
+</section>
+
+<nav class="tabs" aria-label="Platform">
+  <% tabs.forEach(function (t) { %>
+    <a href="<%= t.href %>" class="<%= t.on ? 'on' : '' %>" <%- t.on ? 'aria-current="page"' : '' %>><%= t.label %> <span><%= t.count %></span></a>
+  <% }) %>
+</nav>
+
+<form class="filters" method="get" action="/">
+  <% if (f.platform) { %><input type="hidden" name="platform" value="<%= f.platform %>"><% } %>
+  <div class="fld grow"><label for="q">Cari</label><input id="q" name="q" value="<%= f.q %>" placeholder="Judul, niche, atau deskripsi" maxlength="80"></div>
+  <div class="fld"><label for="min">Harga minimum</label><input id="min" name="min" type="number" min="0" inputmode="numeric" value="<%= f.min === null ? '' : f.min %>" placeholder="0"></div>
+  <div class="fld"><label for="max">Harga maksimum</label><input id="max" name="max" type="number" min="0" inputmode="numeric" value="<%= f.max === null ? '' : f.max %>" placeholder="Tanpa batas"></div>
+  <div class="fld"><label for="sort">Urutkan</label>
+    <select id="sort" name="sort">
+      <option value="terbaru" <%= f.sort === 'terbaru' ? 'selected' : '' %>>Terbaru</option>
+      <option value="termurah" <%= f.sort === 'termurah' ? 'selected' : '' %>>Harga terendah</option>
+      <option value="termahal" <%= f.sort === 'termahal' ? 'selected' : '' %>>Harga tertinggi</option>
+      <option value="followers" <%= f.sort === 'followers' ? 'selected' : '' %>>Followers terbanyak</option>
+    </select>
+  </div>
+  <button class="btn">Terapkan</button>
+</form>
+
+<% if (!items.length) { %>
+  <p class="empty">Tidak ada akun yang cocok dengan filter ini. <a href="/">Hapus filter</a> untuk melihat semua akun.</p>
+<% } else { %>
+<ul class="grid">
+  <% items.forEach(function (l) { %>
+  <li>
+    <a class="card" href="/akun/<%= l.id %>">
+      <% if (l.cover) { %>
+        <img class="cover" src="/uploads/<%= l.cover %>" alt="Tangkapan layar akun <%= l.title %>" loading="lazy">
+      <% } else { %>
+        <div class="cover ph p-<%= l.platform %>"><span><%= PLATFORMS[l.platform] || l.platform %></span></div>
+      <% } %>
+      <% if (l.status === 'reserved') { %><span class="flag">Dipesan</span><% } %>
+      <div class="card-b">
+        <span class="chip p-<%= l.platform %>"><%= PLATFORMS[l.platform] || l.platform %></span>
+        <h2><%= l.title %></h2>
+        <p class="spec"><%= compact(l.followers) %> followers<%= l.niche ? ', ' + l.niche : '' %><%= l.account_age_months ? ', ' + l.account_age_months + ' bulan' : '' %><%= l.monetized ? ', monetisasi aktif' : '' %></p>
+        <p class="price"><%= rupiah(l.price) %></p>
+      </div>
+    </a>
+  </li>
+  <% }) %>
+</ul>
+<% } %>
+
+<section class="how" aria-labelledby="how-h">
+  <h2 id="how-h">Cara membeli</h2>
+  <ol>
+    <li><strong>Pilih akun dan isi data.</strong> Akun langsung ditahan untuk Anda selama 30 menit.</li>
+    <li><strong>Bayar sesuai total.</strong> Scan QRIS atau transfer, lalu unggah bukti pembayaran.</li>
+    <li><strong>Admin memeriksa dan mengirim akun</strong> lewat WhatsApp atau email Anda.</li>
+  </ol>
+</section>
+<%- include('partials/foot') %>

@@ -1,0 +1,64 @@
+<%- include('../partials/admin_head') %>
+<p class="crumb"><a href="/admin/akun">Akun</a> / <%= l ? 'Ubah' : 'Tambah' %></p>
+<h1><%= l ? 'Ubah akun' : 'Tambah akun' %></h1>
+
+<% if (errors.length) { %>
+  <div class="notice err" role="alert"><% errors.forEach(function (e) { %><p><%= e %></p><% }) %></div>
+<% } %>
+
+<% if (l && images.length) { %>
+<section class="panel">
+  <h2>Gambar saat ini</h2>
+  <ul class="imgs">
+    <% images.forEach(function (im) { %>
+    <li>
+      <img src="/uploads/<%= im.filename %>" alt="Gambar akun">
+      <form method="post" action="/admin/akun/<%= l.id %>/gambar/<%= im.id %>/hapus?_csrf=<%= csrf %>" data-confirm="Hapus gambar ini?"><button class="btn small danger">Hapus</button></form>
+    </li>
+    <% }) %>
+  </ul>
+</section>
+<% } %>
+
+<form class="form" method="post" enctype="multipart/form-data" action="<%= l ? '/admin/akun/' + l.id : '/admin/akun' %>?_csrf=<%= csrf %>">
+  <div class="cols">
+    <div class="fld"><label for="platform">Platform</label>
+      <select id="platform" name="platform" required>
+        <option value="">Pilih platform</option>
+        <% Object.keys(PLATFORMS).forEach(function (k) { %>
+          <option value="<%= k %>" <%= v.platform === k ? 'selected' : '' %>><%= PLATFORMS[k] %></option>
+        <% }) %>
+      </select></div>
+    <div class="fld"><label for="status">Status</label>
+      <select id="status" name="status" <%= locked ? 'disabled' : '' %>>
+        <% Object.keys(LISTING_STATUS).forEach(function (k) { %>
+          <option value="<%= k %>" <%= (v.status || 'available') === k ? 'selected' : '' %>><%= LISTING_STATUS[k] %></option>
+        <% }) %>
+      </select>
+      <% if (locked) { %><p class="hint">Status dikunci karena ada pesanan yang sedang berjalan.</p><% } %></div>
+  </div>
+  <div class="fld"><label for="title">Judul</label><input id="title" name="title" value="<%= v.title || '' %>" maxlength="120" required></div>
+  <div class="cols">
+    <div class="fld"><label for="price">Harga (rupiah)</label><input id="price" name="price" type="number" min="1000" step="1" inputmode="numeric" value="<%= v.price || '' %>" required></div>
+    <div class="fld"><label for="followers">Followers atau subscriber</label><input id="followers" name="followers" type="number" min="0" step="1" inputmode="numeric" value="<%= v.followers || '' %>"></div>
+  </div>
+  <div class="cols">
+    <div class="fld"><label for="niche">Niche</label><input id="niche" name="niche" value="<%= v.niche || '' %>" maxlength="60"></div>
+    <div class="fld"><label for="age">Umur akun (bulan)</label><input id="age" name="account_age_months" type="number" min="0" step="1" inputmode="numeric" value="<%= v.account_age_months == null ? '' : v.account_age_months %>"></div>
+  </div>
+  <label class="check"><input type="checkbox" name="monetized" value="1" <%= (v.monetized === 1 || v.monetized === '1' || v.monetized === 'on' || v.monetized === true) ? 'checked' : '' %>> Monetisasi sudah aktif</label>
+  <div class="fld"><label for="description">Deskripsi</label><textarea id="description" name="description" rows="6" maxlength="4000"><%= v.description || '' %></textarea>
+    <p class="hint">Tampil di halaman publik. Jangan tulis email, sandi, atau data login akun di sini.</p></div>
+  <div class="fld"><label for="images">Tambah gambar (JPG, PNG, WebP, maks. 5 MB per file, sampai 8 file)</label>
+    <input id="images" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
+  <button class="btn big-btn">Simpan</button>
+</form>
+
+<% if (l) { %>
+<section class="panel danger-zone">
+  <h2>Hapus akun</h2>
+  <p class="hint">Hanya bisa dihapus jika belum pernah dipesan.</p>
+  <form method="post" action="/admin/akun/<%= l.id %>/hapus?_csrf=<%= csrf %>" data-confirm="Hapus akun ini beserta gambarnya?"><button class="btn danger">Hapus akun</button></form>
+</section>
+<% } %>
+<%- include('../partials/admin_foot') %>

@@ -1,0 +1,34 @@
+<%- include('../partials/admin_head') %>
+<h1>Pengaturan</h1>
+<% if (errors.length) { %>
+  <div class="notice err" role="alert"><% errors.forEach(function (e) { %><p><%= e %></p><% }) %></div>
+<% } %>
+
+<form class="form panel" method="post" enctype="multipart/form-data" action="/admin/pengaturan?_csrf=<%= csrf %>">
+  <h2>Toko dan pembayaran</h2>
+  <div class="fld"><label for="store_name">Nama toko</label><input id="store_name" name="store_name" value="<%= S.store_name %>" maxlength="60" required></div>
+  <div class="fld"><label for="wa_admin">Nomor WhatsApp admin</label><input id="wa_admin" name="wa_admin" value="<%= S.wa_admin %>" inputmode="tel" placeholder="081234567890">
+    <p class="hint">Dipakai untuk tombol hubungi admin di situs.</p></div>
+
+  <div class="fld"><label for="qris">Gambar QRIS</label>
+    <% if (S.qris_image) { %>
+      <img class="qris" src="/uploads/<%= S.qris_image %>" alt="QRIS saat ini">
+      <label class="check"><input type="checkbox" name="remove_qris" value="1"> Hapus QRIS ini</label>
+    <% } %>
+    <input id="qris" name="qris" type="file" accept="image/jpeg,image/png,image/webp">
+    <p class="hint">Unggah gambar QRIS statis toko Anda (JPG, PNG, WebP, maks. 5 MB). Mengunggah yang baru menggantikan yang lama.</p></div>
+
+  <div class="fld"><label for="bank_info">Info transfer bank</label>
+    <textarea id="bank_info" name="bank_info" rows="4" maxlength="600" placeholder="BCA 1234567890&#10;a.n. Nama Pemilik"><%= S.bank_info %></textarea>
+    <p class="hint">Tampil di halaman pesanan. Kosongkan jika hanya menerima QRIS.</p></div>
+  <button class="btn">Simpan pengaturan</button>
+</form>
+
+<form class="form panel" method="post" action="/admin/pengaturan/sandi?_csrf=<%= csrf %>">
+  <h2>Ganti kata sandi</h2>
+  <div class="fld"><label for="current">Kata sandi saat ini</label><input id="current" name="current" type="password" autocomplete="current-password" required></div>
+  <div class="fld"><label for="next">Kata sandi baru (minimal 10 karakter)</label><input id="next" name="next" type="password" autocomplete="new-password" minlength="10" required></div>
+  <div class="fld"><label for="confirm">Ulangi kata sandi baru</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="10" required></div>
+  <button class="btn">Ganti kata sandi</button>
+</form>
+<%- include('../partials/admin_foot') %>

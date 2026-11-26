@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+<p class="crumb"><a href="/">Katalog</a> / <a href="/?platform=<%= l.platform %>"><%= PLATFORMS[l.platform] || l.platform %></a></p>
+<article class="detail">
+  <div class="gal">
+    <% if (l.images.length) { %>
+      <img id="gal-main" class="gal-main" src="/uploads/<%= l.images[0].filename %>" alt="Tangkapan layar akun <%= l.title %>">
+      <% if (l.images.length > 1) { %>
+      <ul class="thumbs">
+        <% l.images.forEach(function (im, i) { %>
+        <li><button type="button" data-full="/uploads/<%= im.filename %>" aria-label="Lihat gambar <%= i + 1 %>"><img src="/uploads/<%= im.filename %>" alt="" loading="lazy"></button></li>
+        <% }) %>
+      </ul>
+      <% } %>
+    <% } else { %>
+      <div class="gal-main ph p-<%= l.platform %>"><span><%= PLATFORMS[l.platform] || l.platform %></span></div>
+    <% } %>
+  </div>
+
+  <div class="info">
+    <span class="chip p-<%= l.platform %>"><%= PLATFORMS[l.platform] || l.platform %></span>
+    <h1><%= l.title %></h1>
+    <p class="price big"><%= rupiah(l.price) %></p>
+
+    <dl class="specs">
+      <div><dt>Followers</dt><dd><%= Number(l.followers).toLocaleString('id-ID') %></dd></div>
+      <div><dt>Niche</dt><dd><%= l.niche || '-' %></dd></div>
+      <div><dt>Umur akun</dt><dd><%= l.account_age_months ? l.account_age_months + ' bulan' : '-' %></dd></div>
+      <div><dt>Monetisasi</dt><dd><%= l.monetized ? 'Aktif' : 'Belum' %></dd></div>
+      <div><dt>Status</dt><dd><%= LISTING_STATUS[l.status] %></dd></div>
+    </dl>
+
+    <% if (l.description) { %><p class="desc"><%= l.description %></p><% } %>
+
+    <% if (l.status === 'available') { %>
+    <form class="buy" method="post" action="/akun/<%= l.id %>/beli" novalidate>
+      <h2>Pesan akun ini</h2>
+      <% if (errors.length) { %>
+        <div class="notice err" role="alert"><% errors.forEach(function (e) { %><p><%= e %></p><% }) %></div>
+      <% } %>
+      <div class="fld"><label for="buyer_name">Nama</label><input id="buyer_name" name="buyer_name" value="<%= v.buyer_name || '' %>" maxlength="100" autocomplete="name" required></div>
+      <div class="fld"><label for="buyer_wa">Nomor WhatsApp</label><input id="buyer_wa" name="buyer_wa" value="<%= v.buyer_wa || '' %>" inputmode="tel" placeholder="081234567890" autocomplete="tel"></div>
+      <div class="fld"><label for="buyer_email">Email</label><input id="buyer_email" name="buyer_email" type="email" value="<%= v.buyer_email || '' %>" maxlength="120" autocomplete="email"></div>
+      <p class="hint">Isi WhatsApp, email, atau keduanya. Akun dikirim lewat kontak yang Anda isi.</p>
+      <button class="btn big-btn">Pesan dan bayar</button>
+    </form>
+    <% } else { %>
+      <% if (errors.length) { %><div class="notice err" role="alert"><% errors.forEach(function (e) { %><p><%= e %></p><% }) %></div><% } %>
+      <p class="unavail"><%= l.status === 'sold' ? 'Akun ini sudah terjual.' : 'Akun ini sedang dipesan pembeli lain. Jika pembayarannya tidak masuk, akun akan tersedia lagi.' %></p>
+      <p><a href="/">Lihat akun lain</a></p>
+    <% } %>
+  </div>
+</article>
+<%- include('partials/foot') %>

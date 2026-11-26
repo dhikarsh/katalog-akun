@@ -1,0 +1,33 @@
+<%- include('../partials/admin_head') %>
+<h1>Dasbor</h1>
+
+<% if (waiting.length) { %>
+<section class="panel attn">
+  <h2>Menunggu konfirmasi Anda (<%= waiting.length %>)</h2>
+  <table class="tbl">
+    <thead><tr><th>Pesanan</th><th>Akun</th><th>Pembeli</th><th>Nominal</th><th>Bukti masuk</th><th></th></tr></thead>
+    <tbody>
+    <% waiting.forEach(function (w) { %>
+      <tr>
+        <td><%= w.code %></td><td><%= w.title %></td><td><%= w.buyer_name %></td>
+        <td><%= rupiah(w.amount) %></td><td><%= fmtDate(w.proof_at) %></td>
+        <td><a class="btn small" href="/admin/pesanan/<%= w.id %>">Periksa</a></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+<% } else { %>
+<p class="empty">Tidak ada pesanan yang menunggu konfirmasi.</p>
+<% } %>
+
+<section class="stats">
+  <div><p class="n"><%= stats.available %></p><p>Akun tersedia</p></div>
+  <div><p class="n"><%= stats.reserved %></p><p>Sedang dipesan</p></div>
+  <div><p class="n"><%= stats.sold %></p><p>Akun terjual</p></div>
+  <div><p class="n"><%= stats.toDeliver %></p><p>Lunas, belum dikirim</p></div>
+  <div><p class="n sm"><%= rupiah(stats.revenue30) %></p><p>Penjualan 30 hari terakhir</p></div>
+  <div><p class="n sm"><%= rupiah(stats.revenue) %></p><p>Total penjualan (<%= stats.paidCount %> pesanan)</p></div>
+</section>
+<p><a class="btn" href="/admin/akun/baru">Tambah akun</a></p>
+<%- include('../partials/admin_foot') %>
