@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Akun</title>
+<meta name="description" content="Katalog akun sosial media siap pakai: TikTok, YouTube, Instagram, Facebook dan lainnya. Harga final, pesan lewat WhatsApp.">
+<meta property="og:title" content="Katalog Akun">
+<meta property="og:description" content="Katalog akun sosial media siap pakai. Harga final, pesan lewat WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e1b26'/%3E%3Cpath d='M22 50 38 22h44v56H38z' fill='%23ffc93c'/%3E%3Ccircle cx='40' cy='50' r='5' fill='%230e1b26'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ground: #e9eef0;
+  --card: #ffffff;
+  --ink: #0e1b26;
+  --muted: #55656f;
+  --line: #c9d4da;
+  --teal: #0a5c5a;
+  --teal-d: #074443;
+  --tag: #ffc93c;
+  --danger: #b3261e;
+  --ok: #18794e;
+  --warn: #8a5a00;
+  --radius: 10px;
+  --head: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 var(--body); }
+img { max-width: 100%; display: block; }
+a { color: var(--teal); }
+a:hover { color: var(--teal-d); }
+h1, h2, h3 { font-family: var(--head); line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+h2 { font-size: 1.15rem; }
+p { margin: 0 0 .8em; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+main.wrap { padding-block: 24px 56px; min-height: 70vh; }
+
+/* Header */
+.top { background: var(--ink); color: #fff; }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--head); font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; }
+.brand:hover { color: var(--tag); }
+.top .wa { color: #fff; font-size: .95rem; text-decoration: none; border: 1px solid #4a5e6c; border-radius: 8px; padding: 6px 14px; }
+.top .wa:hover { background: #fff; color: var(--ink); border-color: #fff; }
+
+/* Tombol dan field */
+.btn { display: inline-block; background: var(--teal); color: #fff; border: 2px solid var(--teal); border-radius: 8px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; }
+.btn:hover { background: var(--teal-d); border-color: var(--teal-d); color: #fff; }
+.btn.ghost { background: transparent; color: var(--teal); }
+.btn.ghost:hover { background: var(--teal); color: #fff; }
+.btn.big-btn { width: 100%; padding: 13px 18px; font-size: 1.05rem; }
+.fld { margin-bottom: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fld label { font-weight: 600; font-size: .92rem; }
+input, select { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #9fb0ba; border-radius: 8px; padding: 9px 11px; }
+.hint { color: var(--muted); font-size: .88rem; margin: 2px 0 0; }
+.notice { padding: 11px 14px; border-radius: 8px; margin: 0 0 14px; border: 1px solid; }
+.notice p { margin: 0; }
+.notice p + p { margin-top: 4px; }
+.notice.err { background: #fbe7e5; border-color: #e5a8a3; color: #7a1812; }
+.notice.info { background: #fff1c9; border-color: #e9cf86; color: var(--warn); }
+.empty { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: 22px; color: var(--muted); }
+.empty button { background: none; border: 0; padding: 0; font: inherit; color: var(--teal); text-decoration: underline; cursor: pointer; }
+
+/* Beranda */
+.intro { margin-bottom: 18px; }
+.intro h1 { margin-bottom: .2em; }
+.sub { color: var(--muted); max-width: 60ch; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tabs button { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; }
+.tabs button span { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.tabs button:hover { border-color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tabs button[aria-pressed="true"] span { color: #c3d0d8; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 22px; }
+.filters .fld { margin: 0; flex: 1 1 130px; }
+.filters .fld.grow { flex: 2 1 220px; }
+.count { color: var(--muted); font-size: .92rem; margin: -8px 0 14px; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.card { position: relative; display: flex; flex-direction: column; height: 100%; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: inherit; text-align: left; font: inherit; padding: 0; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.card:hover { border-color: var(--ink); box-shadow: 0 6px 18px rgba(14, 27, 38, .12); }
+.cover { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #dde5e9; }
+.ph { display: flex; align-items: center; justify-content: center; background: var(--pc, #5b6770); color: #fff; font-family: var(--head); font-weight: 700; font-size: 1.6rem; letter-spacing: -.01em; }
+.p-tiktok { --pc: #111a20; }
+.p-youtube { --pc: #c4241a; }
+.p-instagram { --pc: #a8326f; }
+.p-facebook { --pc: #1766d1; }
+.p-x { --pc: #2b3a47; }
+.p-telegram { --pc: #1f8cc4; }
+.p-lainnya { --pc: #5b6770; }
+.flag { position: absolute; top: 10px; right: 10px; background: var(--ink); color: #fff; font-size: .8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.card-b { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card-b h2 { font-size: 1.05rem; margin: 0; }
+.chip { align-self: flex-start; display: inline-block; font-size: .8rem; font-weight: 600; color: #fff; background: var(--pc, #5b6770); border-radius: 6px; padding: 2px 9px; }
+.spec { color: var(--muted); font-size: .9rem; margin: 0; }
+
+/* Label harga */
+.price { align-self: flex-start; margin: auto 0 0; position: relative; background: var(--tag); color: #1a1400; font-family: var(--head); font-weight: 700; font-size: 1.1rem; padding: 5px 14px 5px 24px; clip-path: polygon(0 50%, 14px 0, 100% 0, 100% 100%, 14px 100%); }
+.price::before { content: ""; position: absolute; left: 11px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--ink); }
+.price.big { font-size: 1.6rem; padding: 8px 20px 8px 32px; margin: 4px 0 18px; clip-path: polygon(0 50%, 20px 0, 100% 0, 100% 100%, 20px 100%); }
+.price.big::before { left: 15px; width: 8px; height: 8px; margin-top: -4px; }
+
+.how { margin-top: 44px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.how ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.foot { padding-block: 24px 40px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+
+/* Detail (dialog) */
+dialog { width: min(1040px, 100% - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 14px; background: var(--ground); color: var(--ink); overflow: auto; }
+dialog::backdrop { background: rgba(14, 27, 38, .62); }
+.dlg-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 18px; background: var(--ground); border-bottom: 1px solid var(--line); }
+.dlg-bar p { margin: 0; font-size: .9rem; color: var(--muted); }
+.close { background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 7px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.close:hover { background: var(--teal-d); }
+.detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 22px 18px 26px; }
+.gal-main { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: #dde5e9; }
+.thumbs { list-style: none; display: flex; gap: 8px; margin: 10px 0 0; padding: 0; flex-wrap: wrap; }
+.thumbs button { padding: 0; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; background: none; cursor: pointer; width: 72px; height: 54px; }
+.thumbs button:hover, .thumbs button[aria-current="true"] { border-color: var(--ink); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.info h2.t { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 8px 0 10px; }
+.specs { margin: 0 0 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.specs div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 14px; font-size: .95rem; }
+.specs div + div { border-top: 1px solid var(--line); }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.desc { white-space: pre-line; }
+.buy, .pay-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 18px; }
+.unavail { background: #eef2f4; border-radius: 8px; padding: 12px 14px; }
+.pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.qris { width: min(260px, 100%); border-radius: 8px; border: 1px solid var(--line); margin: 6px 0 10px; background: #fff; }
+.bank { white-space: pre-line; font-weight: 600; }
+.badge { display: inline-block; font-size: .85rem; font-weight: 600; padding: 3px 11px; border-radius: 999px; background: #dde5e9; }
+.l-reserved { background: #fff1c9; color: var(--warn); }
+.l-available { background: #d4efdf; color: #0f5133; }
+.l-sold { background: #f4d4d1; color: #7a1812; }
+
+@media (max-width: 800px) {
+  .detail { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 420px) {
+  main.wrap { padding-block: 16px 40px; }
+  .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" id="brand"></a>
+    <a class="wa" id="topWa" href="#" rel="noopener" hidden>Hubungi admin</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Katalog akun</h1>
+    <p class="sub" id="sub"></p>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Platform"></nav>
+
+  <form class="filters" id="filters" role="search" onsubmit="return false">
+    <div class="fld grow"><label for="q">Cari</label><input id="q" type="search" placeholder="Judul, niche, atau deskripsi" maxlength="80" autocomplete="off"></div>
+    <div class="fld"><label for="min">Harga minimum</label><input id="min" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+    <div class="fld"><label for="max">Harga maksimum</label><input id="max" type="number" min="0" inputmode="numeric" placeholder="Tanpa batas"></div>
+    <div class="fld"><label for="sort">Urutkan</label>
+      <select id="sort">
+        <option value="terbaru">Terbaru</option>
+        <option value="termurah">Harga terendah</option>
+        <option value="termahal">Harga tertinggi</option>
+        <option value="followers">Followers terbanyak</option>
+      </select>
+    </div>
+  </form>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="grid" id="grid"></ul>
+  <p class="empty" id="empty" hidden>Tidak ada akun yang cocok dengan filter ini. <button type="button" id="reset">Hapus filter</button> untuk melihat semua akun.</p>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">Cara membeli</h2>
+    <ol>
+      <li><strong>Pilih akun</strong> dan isi nama Anda di halaman detail.</li>
+      <li><strong>Kirim pesanan lewat WhatsApp.</strong> Pesan sudah terisi otomatis, tinggal kirim ke admin.</li>
+      <li><strong>Bayar sesuai total</strong> lewat QRIS atau transfer bank, lalu kirim bukti pembayaran ke admin.</li>
+      <li><strong>Admin memeriksa pembayaran</strong> dan mengirim data akun lewat WhatsApp Anda.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p id="footText"></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-bar">
+    <p id="dlgCrumb"></p>
+    <button type="button" class="close" id="dlgClose">Tutup</button>
+  </div>
+  <div id="dlgBody"></div>
+</dialog>
+
+<script>
+/* =====================================================================
+   PENGATURAN: ubah bagian ini saja. Sisanya tidak perlu disentuh.
+   ===================================================================== */
+var CONFIG = {
+  storeName: 'Katalog Akun',
+
+  // Nomor WhatsApp admin, format internasional tanpa +, spasi, atau strip.
+  // Contoh: 6281234567890 untuk 0812-3456-7890. WAJIB diganti.
+  waNumber: '6281234567890',
+
+  // Gambar QRIS: nama file di repo (mis. 'qris.png') atau URL lengkap. Kosongkan jika tidak dipakai.
+  qrisImage: '',
+
+  // Info rekening. Pakai \n untuk baris baru. Kosongkan jika tidak dipakai.
+  bankInfo: 'BCA 1234567890\na.n. Nama Anda',
+
+  // Catatan di bagian bawah halaman (garansi, refund, dan sebagainya).
+  footerNote: 'Kredensial akun hanya dikirim admin setelah pembayaran dikonfirmasi.'
+};
+
+/* =====================================================================
+   DAFTAR AKUN: tambah, ubah, atau hapus baris sesuai kebutuhan.
+   platform : tiktok | youtube | instagram | facebook | x | telegram | lainnya
+   status   : available (tersedia) | reserved (dipesan) | sold (terjual, disembunyikan dari katalog)
+   images   : daftar gambar, mis. ['img/akun-1.jpg']. Biarkan [] jika belum ada.
+   Id harus unik. Akun baru taruh dengan id lebih besar agar muncul paling atas.
+   Contoh di bawah hanya data contoh: hapus sebelum dipakai sungguhan.
+   ===================================================================== */
+var LISTINGS = [
+  { id: 6, platform: 'facebook',  title: 'Fanpage motivasi, 150 rb followers', price: 2750000, followers: 150000, niche: 'Motivasi', ageMonths: 48, monetized: false, status: 'available', images: [], description: 'Fanpage tua dengan jangkauan organik tinggi.' },
+  { id: 5, platform: 'instagram', title: 'Instagram travel, 21 rb followers',  price: 1900000, followers: 21000,  niche: 'Travel',   ageMonths: 36, monetized: false, status: 'available', images: [], description: 'Akun umur 3 tahun dengan feed rapi dan hashtag aktif.' },
+  { id: 4, platform: 'youtube',   title: 'YouTube gaming, 3 rb subscriber',    price: 600000,  followers: 3050,   niche: 'Gaming',   ageMonths: 10, monetized: false, status: 'available', images: [], description: 'Channel gaming mobile, belum monetisasi.' },
+  { id: 3, platform: 'youtube',   title: 'YouTube gadget, 12 rb subscriber, sudah monetisasi', price: 4800000, followers: 12400, niche: 'Teknologi', ageMonths: 28, monetized: true, status: 'reserved', images: [], description: 'Sudah lolos YPP. Watch time 4.000 jam terpenuhi. Channel tanpa copyright strike.' },
+  { id: 2, platform: 'tiktok',    title: 'TikTok fashion hijab, 8 rb followers', price: 350000, followers: 8100,   niche: 'Fashion',  ageMonths: 6,  monetized: false, status: 'available', images: [], description: 'Akun baru dengan audiens perempuan 18-30 tahun.' },
+  { id: 1, platform: 'tiktok',    title: 'TikTok kuliner, 52 rb followers, siap monetisasi', price: 1250000, followers: 52300, niche: 'Kuliner', ageMonths: 14, monetized: true, status: 'available', images: [], description: 'Akun fokus resep rumahan. Engagement stabil, konten bersih tanpa strike. Email dan nomor terkait ikut diserahkan.' }
+];
+
+/* =====================================================================
+   KODE APLIKASI
+   ===================================================================== */
+(function () {
+  var PLATFORMS = { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X (Twitter)', telegram: 'Telegram', lainnya: 'Lainnya' };
+  var STATUS = { available: 'Tersedia', reserved: 'Dipesan', sold: 'Terjual' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { platform: '', q: '', min: null, max: null, sort: 'terbaru' };
+  var lastFocus = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // Hanya izinkan gambar dari path relatif atau http(s).
+  function safeSrc(u) {
+    u = String(u || '').trim();
+    return /^(https?:\/\/|\.?\/?[\w\-./%]+$)/i.test(u) && !/^(javascript|data):/i.test(u) ? u : '';
+  }
+  function rupiah(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); }
+  function compact(n) {
+    n = Number(n) || 0;
+    var f = function (v) { return v.toLocaleString('id-ID', { maximumFractionDigits: 1 }); };
+    if (n >= 1e6) return f(n / 1e6) + ' jt';
+    if (n >= 1e3) return f(n / 1e3) + ' rb';
+    return String(n);
+  }
+  function pname(p) { return PLATFORMS[p] || p; }
+  function toNum(v) { v = String(v).trim(); if (v === '') return null; var n = Number(v); return isFinite(n) && n >= 0 ? n : null; }
+  function waNumber() { return String(CONFIG.waNumber || '').replace(/\D/g, ''); }
+  function waLink(text) { var n = waNumber(); return n ? 'https://wa.me/' + n + '?text=' + encodeURIComponent(text) : ''; }
+  function byId(id) { for (var i = 0; i < LISTINGS.length; i++) if (LISTINGS[i].id === id) return LISTINGS[i]; return null; }
+
+  /* ---------- Beranda ---------- */
+  function visible() {
+    return LISTINGS.filter(function (l) { return l.status === 'available' || l.status === 'reserved'; });
+  }
+
+  function filtered() {
+    var q = state.q.toLowerCase();
+    var min = state.min, max = state.max;
+    if (min !== null && max !== null && min > max) { var t = min; min = max; max = t; }
+    var items = visible().filter(function (l) {
+      if (state.platform && l.platform !== state.platform) return false;
+      if (min !== null && l.price < min) return false;
+      if (max !== null && l.price > max) return false;
+      if (q && (l.title + ' ' + (l.niche || '') + ' ' + (l.description || '')).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    var sorters = {
+      terbaru: function (a, b) { return b.id - a.id; },
+      termurah: function (a, b) { return a.price - b.price || b.id - a.id; },
+      termahal: function (a, b) { return b.price - a.price || b.id - a.id; },
+      followers: function (a, b) { return b.followers - a.followers || b.id - a.id; }
+    };
+    return items.sort(sorters[state.sort] || sorters.terbaru);
+  }
+
+  function specLine(l) {
+    return compact(l.followers) + ' followers' + (l.niche ? ', ' + l.niche : '') +
+      (l.ageMonths ? ', ' + l.ageMonths + ' bulan' : '') + (l.monetized ? ', monetisasi aktif' : '');
+  }
+
+  function renderTabs() {
+    var all = visible().filter(function (l) { return l.status === 'available'; });
+    var counts = {};
+    all.forEach(function (l) { counts[l.platform] = (counts[l.platform] || 0) + 1; });
+    var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var html = '<button type="button" data-p="" aria-pressed="' + (state.platform === '') + '">Semua <span>' + all.length + '</span></button>';
+    keys.forEach(function (k) {
+      html += '<button type="button" data-p="' + esc(k) + '" aria-pressed="' + (state.platform === k) + '">' + esc(pname(k)) + ' <span>' + counts[k] + '</span></button>';
+    });
+    $('tabs').innerHTML = html;
+    $('sub').textContent = all.length + ' akun tersedia di ' + keys.length + ' platform. Harga sudah final. Bayar lewat QRIS atau transfer bank.';
+  }
+
+  function renderGrid() {
+    var items = filtered();
+    $('grid').innerHTML = items.map(function (l) {
+      var src = safeSrc(l.images && l.images[0]);
+      var cover = src
+        ? '<img class="cover" src="' + esc(src) + '" alt="Tangkapan layar akun ' + esc(l.title) + '" loading="lazy">'
+        : '<div class="cover ph p-' + esc(l.platform) + '"><span>' + esc(pname(l.platform)) + '</span></div>';
+      return '<li><button type="button" class="card" data-id="' + l.id + '">' + cover +
+        (l.status === 'reserved' ? '<span class="flag">Dipesan</span>' : '') +
+        '<span class="card-b"><span class="chip p-' + esc(l.platform) + '">' + esc(pname(l.platform)) + '</span>' +
+        '<h2>' + esc(l.title) + '</h2><span class="spec">' + esc(specLine(l)) + '</span>' +
+        '<span class="price">' + rupiah(l.price) + '</span></span></button></li>';
+    }).join('');
+    $('empty').hidden = items.length > 0;
+    $('count').textContent = items.length ? 'Menampilkan ' + items.length + ' akun' : '';
+  }
+
+  /* ---------- Detail ---------- */
+  function renderDetail(l) {
+    var imgs = (l.images || []).map(safeSrc).filter(Boolean);
+    var gal;
+    if (imgs.length) {
+      gal = '<img id="galMain" class="gal-main" src="' + esc(imgs[0]) + '" alt="Tangkapan layar akun ' + esc(l.title) + '">';
+      if (imgs.length > 1) {
+        gal += '<ul class="thumbs">' + imgs.map(function (s, i) {
+          return '<li><button type="button" data-full="' + esc(s) + '" aria-label="Lihat gambar ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '><img src="' + esc(s) + '" alt="" loading="lazy"></button></li>';
+        }).join('') + '</ul>';
+      }
+    } else {
+      gal = '<div class="gal-main ph p-' + esc(l.platform) + '"><span>' + esc(pname(l.platform)) + '</span></div>';
+    }
+
+    var hasWa = !!waNumber();
+    var buy;
+    if (l.status === 'available') {
+      buy = '<form class="buy" id="buyForm" novalidate><h3>Pesan akun ini</h3>' +
+        '<div id="buyErr"></div>' +
+        '<div class="fld"><label for="buyName">Nama</label><input id="buyName" maxlength="100" autocomplete="name" required></div>' +
+        '<div class="fld"><label for="buyWa">Nomor WhatsApp Anda</label><input id="buyWa" inputmode="tel" placeholder="081234567890" autocomplete="tel" required></div>' +
+        '<p class="hint">Setelah menekan tombol, WhatsApp terbuka dengan pesan pesanan yang sudah terisi. Akun dikirim ke nomor ini setelah pembayaran dikonfirmasi.</p>' +
+        (hasWa ? '<button class="btn big-btn" type="submit">Pesan lewat WhatsApp</button>' : '<p class="notice err">Nomor WhatsApp admin belum diatur di CONFIG.waNumber.</p>') +
+        '</form>';
+    } else {
+      buy = '<p class="unavail">' + (l.status === 'sold'
+        ? 'Akun ini sudah terjual.'
+        : 'Akun ini sedang dipesan pembeli lain. Jika pembayarannya tidak masuk, akun akan tersedia lagi.') + '</p>' +
+        '<p><a href="#" data-close>Lihat akun lain</a></p>';
+    }
+
+    var qris = safeSrc(CONFIG.qrisImage), bank = String(CONFIG.bankInfo || '').trim();
+    var pay = '';
+    if (l.status === 'available' && (qris || bank)) {
+      pay = '<div class="pay-box"><h3>Cara pembayaran</h3><div class="pay-grid">' +
+        (qris ? '<div><h3>QRIS</h3><img class="qris" src="' + esc(qris) + '" alt="Kode QRIS pembayaran ' + esc(CONFIG.storeName) + '"><p class="hint">Scan dengan aplikasi bank atau dompet digital, lalu masukkan nominal ' + rupiah(l.price) + '.</p></div>' : '') +
+        (bank ? '<div><h3>Transfer bank</h3><p class="bank">' + esc(bank) + '</p></div>' : '') +
+        '</div><p class="hint">Bayar setelah admin mengonfirmasi akun masih tersedia, lalu kirim bukti pembayaran lewat WhatsApp.</p></div>';
+    }
+
+    $('dlgBody').innerHTML =
+      '<article class="detail"><div class="gal">' + gal + '</div><div class="info">' +
+      '<span class="chip p-' + esc(l.platform) + '">' + esc(pname(l.platform)) + '</span>' +
+      '<h2 class="t" id="dlgTitle">' + esc(l.title) + '</h2>' +
+      '<p class="price big">' + rupiah(l.price) + '</p>' +
+      '<dl class="specs">' +
+      '<div><dt>Followers</dt><dd>' + Number(l.followers).toLocaleString('id-ID') + '</dd></div>' +
+      '<div><dt>Niche</dt><dd>' + esc(l.niche || '-') + '</dd></div>' +
+      '<div><dt>Umur akun</dt><dd>' + (l.ageMonths ? l.ageMonths + ' bulan' : '-') + '</dd></div>' +
+      '<div><dt>Monetisasi</dt><dd>' + (l.monetized ? 'Aktif' : 'Belum') + '</dd></div>' +
+      '<div><dt>Status</dt><dd><span class="badge l-' + esc(l.status) + '">' + esc(STATUS[l.status] || l.status) + '</span></dd></div>' +
+      '</dl>' +
+      (l.description ? '<p class="desc">' + esc(l.description) + '</p>' : '') +
+      buy + pay + '</div></article>';
+    $('dlgCrumb').textContent = 'Katalog / ' + pname(l.platform);
+  }
+
+  function openListing(id, push) {
+    var l = byId(id);
+    var dlg = $('dlg');
+    if (!l) {
+      $('dlgBody').innerHTML = '<div class="detail" style="display:block"><h2 id="dlgTitle">Akun tidak ditemukan</h2><p>Akun ini tidak ada atau sudah dihapus.</p><p><a class="btn" href="#" data-close>Kembali ke katalog</a></p></div>';
+      $('dlgCrumb').textContent = 'Katalog';
+    } else {
+      renderDetail(l);
+      document.title = l.title + ' | ' + CONFIG.storeName;
+    }
+    if (!dlg.open) { lastFocus = document.activeElement; dlg.showModal(); dlg.scrollTop = 0; }
+    if (push && l) history.replaceState(null, '', '#akun-' + id);
+  }
+
+  function closeDialog() {
+    var dlg = $('dlg');
+    if (dlg.open) dlg.close();
+  }
+
+  function onSubmitOrder(e) {
+    e.preventDefault();
+    var m = location.hash.match(/^#akun-(\d+)$/);
+    var l = m && byId(Number(m[1]));
+    if (!l || l.status !== 'available') return;
+    var name = $('buyName').value.trim();
+    var wa = $('buyWa').value.replace(/[\s-]/g, '');
+    var errs = [];
+    if (name.length < 2) errs.push('Nama minimal 2 karakter.');
+    if (!/^(\+62|62|0)8\d{7,12}$/.test(wa)) errs.push('Nomor WhatsApp tidak valid, contoh 081234567890.');
+    if (errs.length) {
+      $('buyErr').innerHTML = '<div class="notice err" role="alert">' + errs.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>';
+      return;
+    }
+    $('buyErr').innerHTML = '';
+    var url = waLink(
+      'Halo admin ' + CONFIG.storeName + ', saya ingin memesan akun berikut:\n\n' +
+      'Akun: ' + l.title + '\n' +
+      'Platform: ' + pname(l.platform) + '\n' +
+      'Harga: ' + rupiah(l.price) + '\n' +
+      'Link: ' + location.href.split('#')[0] + '#akun-' + l.id + '\n\n' +
+      'Nama: ' + name + '\n' +
+      'WhatsApp: ' + wa + '\n\n' +
+      'Apakah akun ini masih tersedia? Mohon info cara pembayarannya.'
+    );
+    if (url) window.open(url, '_blank', 'noopener');
+  }
+
+  /* ---------- Event ---------- */
+  function readFilters() {
+    state.q = $('q').value.trim().slice(0, 80);
+    state.min = toNum($('min').value);
+    state.max = toNum($('max').value);
+    state.sort = $('sort').value;
+    renderGrid();
+  }
+
+  function route() {
+    var m = location.hash.match(/^#akun-(\d+)$/);
+    if (m) openListing(Number(m[1]), false);
+    else if ($('dlg').open) $('dlg').close();
+  }
+
+  function init() {
+    document.title = CONFIG.storeName;
+    $('brand').textContent = CONFIG.storeName;
+    $('footText').textContent = CONFIG.storeName + '. ' + (CONFIG.footerNote || '');
+    var topWa = waLink('Halo admin, saya ingin bertanya soal akun.');
+    if (topWa) { $('topWa').href = topWa; $('topWa').hidden = false; }
+
+    renderTabs();
+    renderGrid();
+
+    $('tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-p]');
+      if (!b) return;
+      state.platform = b.dataset.p;
+      renderTabs();
+      renderGrid();
+    });
+    ['q', 'min', 'max'].forEach(function (id) { $(id).addEventListener('input', readFilters); });
+    $('sort').addEventListener('change', readFilters);
+    $('reset').addEventListener('click', function () {
+      $('q').value = ''; $('min').value = ''; $('max').value = ''; $('sort').value = 'terbaru';
+      state.platform = '';
+      renderTabs();
+      readFilters();
+    });
+    $('brand').addEventListener('click', function (e) { e.preventDefault(); closeDialog(); window.scrollTo(0, 0); });
+
+    $('grid').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-id]');
+      if (b) openListing(Number(b.dataset.id), true);
+    });
+
+    var dlg = $('dlg');
+    $('dlgClose').addEventListener('click', closeDialog);
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.closest('[data-close]')) { e.preventDefault(); closeDialog(); }
+      var t = e.target.closest('button[data-full]');
+      if (t && $('galMain')) {
+        $('galMain').src = t.dataset.full;
+        dlg.querySelectorAll('button[data-full]').forEach(function (x) { x.removeAttribute('aria-current'); });
+        t.setAttribute('aria-current', 'true');
+      }
+    });
+    dlg.addEventListener('submit', function (e) { if (e.target.id === 'buyForm') onSubmitOrder(e); });
+    dlg.addEventListener('close', function () {
+      document.title = CONFIG.storeName;
+      if (/^#akun-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    });
+
+    window.addEventListener('hashchange', route);
+    route();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
